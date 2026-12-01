@@ -44,21 +44,33 @@ and decide which tools it may use.
   survive restarts. Stable prompt prefixes use provider prompt caching where
   supported.
 
-## Example
+## See it in Slack
 
-```text
-You:     @council Should we move the nightly batch jobs to a queue?
-Ada:     Yes. Retries and backpressure come for free, and failures are
-         visible per job instead of per run.
-Grace:   Not yet. The batch finishes in 20 minutes; a queue adds a broker
-         to operate. Fix the two flaky jobs first.
-Ada:     Fair on the broker cost. If the flaky jobs are the real pain,
-         per-job retries inside the batch get most of the benefit.
-         (✋ on Ada's reply: Grace has more to say)
-You:     @grace go ahead
-```
+These screenshots come from a real council in a test workspace. The asker's
+name is shown as "You".
 
-The members and their replies above are illustrative.
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/images/council-convened.png" alt="The Council app convenes a two-member council and lists its roster in a table">
+<br>The council convenes and shows who is on it.
+</td>
+<td width="50%" valign="top">
+<img src="docs/images/council-react.png" alt="Opus replies in the react round, agreeing with Sol's answer and building on it">
+<br>In the react round, members answer each other.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/images/council-raised-hand.png" alt="A raised-hand reaction and a notice that Sol has something to add">
+<br>A member with more to say raises a hand instead of interrupting.
+</td>
+<td width="50%" valign="top">
+<img src="docs/images/council-approval.png" alt="An approval card for a member's tool call, with its arguments and Approve and Deny buttons">
+<br>A tool set to ask waits for Approve or Deny.
+</td>
+</tr>
+</table>
 
 ## Quick start
 
