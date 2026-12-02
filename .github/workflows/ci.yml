@@ -39,6 +39,11 @@ jobs:
       - name: Run full verification gate
         run: pnpm run worktree:validate
 
+      # Docs links, Contents maps and page metadata. Pinned and fetched here only, so
+      # the docs tool stays out of the project's dependencies.
+      - name: Check docs
+        run: pnpm dlx @open-agent-toolkit/cli@0.3.66 docs check --target-dir docs
+
       # Reuse the Node 26 build. Do not rerun the development toolchain on the consumer floor.
       - name: Setup minimum supported Node
         uses: actions/setup-node@v6

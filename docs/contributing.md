@@ -25,6 +25,8 @@ code.
 
 Check relative links, Contents maps, metadata, and context after edits.
 `oat docs check --target-dir docs` checks links, Contents maps and metadata.
+CI runs it on every non-draft pull request to `main` and every push to `main`,
+and fails on errors but not warnings.
 oxfmt formats Markdown at an 80-column print width: the pre-commit hook
 rewrites staged pages, and `pnpm run format:check` and
 `pnpm run worktree:validate` check them. There is no docs linter or site build.

@@ -67,8 +67,9 @@ source, generator and nonmutating freshness check.
 ## Verification policy
 
 CI runs the same gate on GitHub-hosted runners for pushes to `main` and
-non-draft pull requests targeting `main`. It then smoke-tests the built CLI
-on Node 24. Development uses Node 26 and the app uses Node 24 type declarations.
+non-draft pull requests targeting `main`. It then runs the
+[docs check](contributing.md#review-and-verification) and smoke-tests the
+built CLI on Node 24. Development uses Node 26 and the app uses Node 24 type declarations.
 See the [runtime floor](deployment.md#runtime-and-state) for deployments.
 
 Run focused tests while editing. Before handoff, run `pnpm run worktree:validate`
