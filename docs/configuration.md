@@ -112,9 +112,9 @@ storage requirements.
 
 The `tools` object is optional.
 
-| Field        | Purpose                                                                                                          |
-| ------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `files`      | Configure [readable roots and deny globs](member-tools.md#files).                                                |
-| `mcpServers` | Declare named [stdio and HTTP servers](member-tools.md#mcp-servers). Defaults to an empty object.                |
-| `handoff`    | Configure the folder and the write and launch tools for [handoffs](member-tools.md#handoff-to-a-coding-session). |
-| `policy`     | Set ordered [approval rules](member-tools.md#policy-and-approvals). Defaults to an empty list.                   |
+| Field        | Purpose                                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------------------------- |
+| `files`      | Configure [readable roots and deny globs](member-tools.md#files).                                               |
+| `mcpServers` | Declare named [stdio and HTTP servers](member-tools.md#mcp-servers). Defaults to an empty object.               |
+| `handoff`    | Configure the folder, tools and per-machine models for [handoffs](member-tools.md#handoff-to-a-coding-session). |
+| `policy`     | Set ordered [approval rules](member-tools.md#policy-and-approvals). Defaults to an empty list.                  |

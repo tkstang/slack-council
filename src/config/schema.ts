@@ -141,6 +141,13 @@ const ToolsSchema = z.strictObject({
               .every((part) => part && part !== '.' && part !== '..'),
           'Use a vault-relative folder with no leading slash, empty or dot segments',
         ),
+      /** Launch provider and model by machine; others get the tool's default. */
+      models: z
+        .record(
+          nonempty,
+          z.strictObject({ provider: nonempty, model: nonempty }),
+        )
+        .default({}),
     })
     .optional(),
   policy: z
