@@ -104,7 +104,7 @@ Use forward slashes with no leading slash, empty segments or dot segments.
 Set `tools.handoff.write` and `tools.handoff.launch` to objects with
 `server` and `tool` keys. Declare both servers in `tools.mcpServers`. The
 example uses placeholders for a Stoa `vault_write` and a Switchboard
-`launch`. The Switchboard credential must allow launches without a source
+`launch_thread`. The Switchboard credential must allow launches without a source
 thread ID. For a setup without handoff, remove the block, its member grants
 and any unused placeholder servers.
 
@@ -113,12 +113,13 @@ model for each machine:
 
 ```json
 "models": {
-  "build-box": { "provider": "claudeProxy", "model": "claude-opus-5-6" }
+  "build-box": { "provider": "provider-id", "model": "model-id" }
 }
 ```
 
 The app sends both with the launch and shows them on the card. The launch tool
-must accept `provider` and `model` arguments. Machine names match whatever their
+must accept `provider` and `model` arguments. For Switchboard, take both from
+`list_launch_targets`. Machine names match whatever their
 case, spaces or punctuation, so `Build Box` uses the entry above. If the launch
 tool also accepts another name for the machine, add an entry for that name too.
 A machine without an entry uses the launch tool's default.
