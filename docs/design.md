@@ -335,14 +335,16 @@ The composite always requires approval.
 
 The app builds a vault-relative filename from the configured folder, UTC date,
 slug of the note title and a UUID. The approval gate pins the generated path,
-Markdown body, machine, project and launch prompt with its note pointer.
+Markdown body, machine, project, any provider and model set for that machine,
+and launch prompt with its note pointer.
 The card displays the full escaped preview across plain-text sections up to
 8,000 UTF-16 code units. Each ordinary request retains its 2,500-unit limit.
 
 Approve calls the writer with `{ path, content }`. The app requires
 `structuredContent.ok: true` and checks for an MCP error flag. After a
 confirmed write it checks the turn's cancellation signal, then calls the
-launcher with `{ machine, project, prompt }`. Results carry the confirmed
+launcher with `{ machine, project, prompt }`, plus `provider` and `model` when
+`tools.handoff.models` has an entry for the machine. Results carry the confirmed
 note path and reported launch status, plus the operation ID and session key
 when available. A failed or uncertain call is not replayed.
 

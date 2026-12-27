@@ -86,6 +86,7 @@ function fixture(allowedUsers = ['U1', 'U2']) {
       folder: 'Handoffs/Drafts',
       write: { server: 'vault', tool: 'vault_write' },
       launch: { server: 'sessions', tool: 'launch' },
+      models: { 'build-box': { provider: 'proxy', model: 'model-1' } },
     },
   });
   if (!config.handoff) throw new Error('Missing handoff config');
@@ -295,6 +296,21 @@ it('asks once under an auto policy, then writes under the folder and launches wi
   );
   expect(f.writeHandoff).toHaveBeenCalledBefore(f.launch);
   expect(f.postApproval).toHaveBeenCalledTimes(1);
+});
+
+it('shows and launches with the provider and model set for the machine', async () => {
+  vi.useFakeTimers();
+  const f = fixture();
+  const call = f.handoff({ ...proposedHandoff, machine: 'Build Box' });
+  const post = await f.posted();
+  expect(post.preview).toContain('provider: proxy\nmodel: model-1\n');
+  f.decide(post.id, 'U1', 'approve');
+  expect(await call).toMatchObject({ ok: true });
+  expect(f.launch.mock.calls[0]?.[0]).toMatchObject({
+    machine: 'Build Box',
+    provider: 'proxy',
+    model: 'model-1',
+  });
 });
 
 it.each(['error result', 'unconfirmed write', 'transport failure'] as const)(

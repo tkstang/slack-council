@@ -34,6 +34,13 @@ const LaunchReply = z.object({
   }),
 });
 
+/** `Build Box` and `build-box` name the same machine. */
+const machineName = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
 export function createHandoff(
   config: NonNullable<ToolsConfig['handoff']>,
   mcp: Pick<ReturnType<typeof createMcpManager>, 'bindTool'>,
@@ -43,6 +50,12 @@ export function createHandoff(
   const write = mcp.bindTool(config.write);
   const launch = mcp.bindTool(config.launch);
   if (!write || !launch) return undefined;
+  const models = new Map(
+    Object.entries(config.models).map(([machine, model]) => [
+      machineName(machine),
+      model,
+    ]),
+  );
 
   return (signal: AbortSignal, ask: Ask) =>
     tool({
@@ -67,6 +80,7 @@ export function createHandoff(
         const target = {
           machine,
           project,
+          ...models.get(machineName(machine)),
           prompt: `${prompt}\n\nRead the handoff note at: ${path}`,
         };
         // The target comes first: the prompt is what the session acts on, and a

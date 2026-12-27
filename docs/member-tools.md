@@ -104,9 +104,25 @@ Use forward slashes with no leading slash, empty segments or dot segments.
 Set `tools.handoff.write` and `tools.handoff.launch` to objects with
 `server` and `tool` keys. Declare both servers in `tools.mcpServers`. The
 example uses placeholders for a Stoa `vault_write` and a Switchboard
-`launch`. The Switchboard credential must allow launches without a source
+`launch_thread`. The Switchboard credential must allow launches without a source
 thread ID. For a setup without handoff, remove the block, its member grants
 and any unused placeholder servers.
+
+To choose what a session runs on, set `tools.handoff.models` to a provider and
+model for each machine:
+
+```json
+"models": {
+  "build-box": { "provider": "provider-id", "model": "model-id" }
+}
+```
+
+The app sends both with the launch and shows them on the card. The launch tool
+must accept `provider` and `model` arguments. For Switchboard, take both from
+`list_launch_targets`. Machine names match whatever their
+case, spaces or punctuation, so `Build Box` uses the entry above. If the launch
+tool also accepts another name for the machine, add an entry for that name too.
+A machine without an entry uses the launch tool's default.
 
 Add `handoff` to each member that should propose handoffs. It requires
 `tools.handoff`. If either tool is missing from the connected catalogs, the
@@ -115,8 +131,8 @@ uses the two tools internally. Granting either tool directly, including via
 a whole-server grant, bypasses the single-approval flow for direct calls.
 
 Ask a member to hand off work and specify the target machine and project.
-The card shows the target and the final prompt, then the resolved note path
-and the whole note. The note appears as one JSON-quoted line, with line breaks
+The card shows the target, any configured provider and model, and the final
+prompt, then the resolved note path and the whole note. The note appears as one JSON-quoted line, with line breaks
 shown as `\n`, so nothing in it can pass for another field. Handoff always
 asks, even under an `auto` rule.
 **Approve** writes the note and then launches the session with a pointer
